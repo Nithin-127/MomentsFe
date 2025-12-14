@@ -1,0 +1,163 @@
+.footer-container {
+    background-color: var(--color-text-dark);
+    color: var(--color-bg-light);
+    padding: 4rem 2rem 2rem;
+    margin-top: auto;
+    position: relative;
+    /* Ensure scroll button can be absolute relative to footer if needed, though we might use fixed or absolute */
+}
+
+.scroll-to-top {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    background-color: var(--color-primary-red);
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.scroll-to-top:hover {
+    transform: translateY(-5px);
+    background-color: #fff;
+    color: var(--color-primary-red);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-section h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    color: var(--color-bg-light);
+    margin-bottom: 1.2rem;
+    position: relative;
+    display: inline-block;
+}
+
+.footer-section h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-primary-red);
+}
+
+.footer-section p,
+.footer-section a {
+    color: #e0e0e0;
+    /* Slightly dimmed white for readability */
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 0.8rem;
+    text-decoration: none;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: var(--color-primary-red);
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--color-accent);
+}
+
+.footer-heart {
+    color: var(--color-primary-red);
+    animation: heartbeat 1.5s infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 4px;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.15);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: var(--color-bg-light);
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: var(--color-primary-red);
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}

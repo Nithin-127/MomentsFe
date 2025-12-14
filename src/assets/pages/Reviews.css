@@ -1,0 +1,117 @@
+.reviews-section {
+    padding: 6rem 0;
+    background-color: #fff;
+    /* White background to contrast with About/Footer */
+    overflow: hidden;
+    text-align: center;
+}
+
+.reviews-title {
+    font-family: "Playfair Display", serif;
+    font-size: 3rem;
+    color: var(--color-text-dark);
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+}
+
+.reviews-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-primary-red);
+    margin: 10px auto 0;
+}
+
+/* Marquee Container */
+.marquee-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 2rem 0;
+    /* Masking for smooth fade in/out at edges */
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-content {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    /* Duration will need to be adjusted based on content width usually, but 30s is a good start */
+    animation: scroll 60s linear infinite;
+}
+
+/* Pause animation on hover */
+.marquee-content:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+        /* Move half the width (since we duplicate content) */
+    }
+}
+
+/* Review Card Styling */
+.review-card {
+    background-color: transparent;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    flex-shrink: 0;
+    text-align: left;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(74, 53, 47, 0.05);
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.reviewer-profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.reviewer-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.reviewer-info h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--color-text-dark);
+}
+
+.stars {
+    color: var(--color-primary-red);
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+}
+
+.review-text {
+    font-style: italic;
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+}

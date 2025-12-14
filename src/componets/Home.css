@@ -1,0 +1,188 @@
+.home-container {
+    max-width: 100%;
+    /* Allow full width for background */
+    margin: 0 auto;
+    padding: 0;
+    /* Remove padding as we want full bleed background */
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.background-slideshow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+}
+
+.background-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.background-slide.active {
+    opacity: 1;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    /* Dark overlay to ensure text readability */
+    z-index: 1;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 15vh 2rem;
+    /* More vertical space */
+    animation: fadeIn 1s ease-out;
+    position: relative;
+    z-index: 1;
+    min-height: 80vh;
+    /* Make hero take up most of the screen to show off BG */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-title {
+    font-family: inherit;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #f0f0f0;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-gap: 1.5rem;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 1;
+    background-color: var(--color-bg-light);
+    /* Solid background for the grid part */
+    border-radius: 24px 24px 0 0;
+    /* Rounded top for a card-like effect sliding over the hero */
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+    /* Shadow to separate from hero */
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    height: 400px;
+}
+
+/* Make every 3rd item span 2 columns for visual interest */
+.gallery-item:nth-child(3n + 1) {
+    grid-column: span 2;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(198, 83, 69, 0.15);
+    /* Tint of primary red */
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: grayscale(20%);
+    /* Artistic touch */
+}
+
+.gallery-item:hover .gallery-image {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top,
+            rgba(74, 53, 47, 0.8) 0%,
+            rgba(74, 53, 47, 0) 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-caption {
+    color: #fff;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transform: translateY(10px);
+    transition: transform 0.3s ease 0.1s;
+}
+
+.gallery-item:hover .gallery-caption {
+    transform: translateY(0);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item:nth-child(3n + 1) {
+        grid-column: span 1;
+    }
+}
